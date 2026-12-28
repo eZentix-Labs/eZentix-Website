@@ -61,7 +61,10 @@ export default function Home() {
         <section className="watch" aria-labelledby="film">
           <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className="wrap watch__in">
             <h2 id="film">{tr('Watch our video')}</h2>
-            <span className="watch__play" aria-hidden="true"><i /><i /><svg viewBox="0 0 12 14"><path d="M1 .8l10.4 6.2L1 13.2z" /></svg></span>
+            <span className="watch__thumb" aria-hidden="true">
+              <img src="https://i.ytimg.com/vi/MshS_TzDbDo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+              <span className="watch__yt"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" /><path d="M27 34.3V13.7L45 24z" /></svg></span>
+            </span>
             <span className="watch__where">{tr('Opens on YouTube, no login needed')}</span>
           </a>
         </section>
