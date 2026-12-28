@@ -691,4 +691,7 @@ export default {
   'Your name, if you like': 'আপনার নাম, দিতে চাইলে',
   'At Hotel Khoai, from 1 January 2027.': '1 জানুয়ারি 2027 থেকে Hotel Khoai-তে।',
   'Hotel Khoai is the first to run on ezRunner, from 1 January 2027. Inside, the restaurant runs on Zen OS.': 'ezRunner প্রথম চলছে Hotel Khoai-তে, 1 জানুয়ারি 2027 থেকে। ভেতরে রেস্তোরাঁ চলে Zen OS-এ।',
+  'Follow us': 'আমাদের ফলো করুন',
+  'How we help': 'আমরা কীভাবে সাহায্য করি',
+  'Company': 'কোম্পানি',
 }
