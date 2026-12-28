@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "dev:mem": "nodemon src/server.js -- --mem",
+    "build": "echo No build step for the API",
     "start": "node src/server.js",
     "create-admin": "node src/seed/createAdmin.js",
     "test": "node --test test/api.test.js"
