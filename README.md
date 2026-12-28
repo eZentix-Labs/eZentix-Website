@@ -1,183 +1,119 @@
-# eZentix LLP — MERN stack
+# ezentix.com
 
-The agency site, lead capture and customer portal, rebuilt as a full
-MERN app: **M**ongoDB + **E**xpress + **R**eact + **N**ode.
+- `client/`: the website, the customer's account (`/account`) and the team's side (`/team`). React and Vite.
+- `server/`: the API for enquiries, sign-in and the team's list. Express and MongoDB.
 
-```
-Sohoj Softwares/
-├─ client/          React 18 + Vite front-end (the website)
-├─ server/          Express + Mongoose API
-├─ .vscode/         VS Code launch configs, tasks, extension picks
-├─ api.http         click-to-run API requests (REST Client extension)
-└─ package.json     runs both halves with one command
-```
+Other documents: [WHATSAPP.md](WHATSAPP.md) (connecting WhatsApp), [LEADS.md](LEADS.md)
+(alerts for new enquiries), [SEO.md](SEO.md) (being found on Google),
+[client/README.md](client/README.md) (where to change words, prices and pages).
 
----
+## Run it on your computer
 
-## 1. Open it in VS Code
+Needs Node 20 or newer.
 
-```bash
-code "C:\Users\User\Desktop\Sohoj Softwares"
-```
+    npm run install:all
+    npm run dev:mem      # no database needed; forgets everything when stopped
 
-Open the **root** folder, not `client` or `server` on their own — the
-launch configs, tasks and search settings are set up at the root.
+Website on http://localhost:5173, API on http://localhost:5000. The team login
+for `dev:mem` is printed when it starts. Sign-in codes for customers are shown on
+screen when `SHOW_LOGIN_CODES=true` in `server/.env`.
 
-VS Code will offer to install the recommended extensions (ESLint,
-Prettier, React snippets, MongoDB, REST Client). Say yes.
+With a real MongoDB, copy `server/.env.example` to `server/.env`, fill it in,
+run `npm run dev`, and make a team login as in step 3 below.
 
----
+## Test it
 
-## 2. Install everything
+    cd server && npm test                 # wipes the database it is pointed at
+    cd client && npm run check:words      # every line exists in Bangla and Hindi
+    cd client && VITE_API_URL=http://localhost:5000 npm run build && npm run check:seo
 
-```bash
-npm run install:all
-```
+`TEST_MONGO_URI` points the server tests at a MongoDB you already have running.
+Never point it at the live database.
 
-Installs the root tooling, then `server/`, then `client/`.
+## Going live
 
----
+The website runs on Vercel and the server on Render, from the same repository.
+Each needs its own root folder. Do the steps in this order.
 
-## 3. Point it at a database
+### 1. Database
 
-Copy `server/.env.example` to `server/.env` and set `MONGO_URI`. You
-have three options:
+Start with a new, empty MongoDB database, on a paid plan with backups. Keep its
+connection string for the next step.
 
-| Option | `MONGO_URI` | Notes |
-| --- | --- | --- |
-| **No database installed** | leave as is | run `npm run dev:mem` instead — see below |
-| **Local MongoDB** | `mongodb://127.0.0.1:27017/charubala` | install [MongoDB Community Server](https://www.mongodb.com/try/download/community) |
-| **MongoDB Atlas** (free cloud) | `mongodb+srv://USER:PASS@cluster0.xxxx.mongodb.net/charubala` | from your Atlas cluster's *Connect* button |
+### 2. Server, on Render
 
-Also set `JWT_SECRET` to any long random string.
-
----
-
-## 4. Run it
-
-```bash
-npm run dev
-```
-
-- API → http://localhost:5000
-- Website → http://localhost:5173
-
-Both reload on save: nodemon restarts the API, Vite hot-reloads React.
-
-**No MongoDB installed yet?** Use this instead — it boots its own
-temporary mongod, seeds the demo account, and forgets everything when
-you stop it:
-
-```bash
-npm run dev:mem
-```
-
-Good for getting the whole thing on screen in one command. Move to a
-real MongoDB or an Atlas cluster as soon as you want your data to
-survive a restart.
-
----
-
-## 5. Seed the demo data
-
-```bash
-npm run seed
-```
-
-Creates two logins:
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Customer | `demo@charubala.com` | `demo1234` |
-| Admin | `admin@charubala.com` | `admin1234` |
-
-Sign in as the customer and you land on `/account` with a real Pro
-subscription, add-on and three invoices — all read out of MongoDB.
-
----
-
-## API
-
-| Method | Route | Who | Does |
-| --- | --- | --- | --- |
-| `GET` | `/api/health` | anyone | is the server up |
-| `POST` | `/api/auth/register` | anyone | new account + 14-day trial subscription |
-| `POST` | `/api/auth/login` | anyone | returns a JWT |
-| `GET` | `/api/auth/me` | signed in | who am I |
-| `GET` | `/api/account` | signed in | plan, add-ons, invoices — the portal payload |
-| `POST` | `/api/leads` | anyone | website enquiry form |
-| `GET` | `/api/leads` | admin | every enquiry, newest first |
-| `PATCH` | `/api/leads/:id` | admin | move a lead to contacted / won / lost |
-
-Open [api.http](api.http) in VS Code and click **Send Request** above
-any block to try these without leaving the editor.
-
----
-
-## Where things live
-
-### Server (`server/src/`)
-
-| File | What it holds |
+| Setting | Value |
 | --- | --- |
-| `server.js` | boot: connect to Mongo, then listen |
-| `app.js` | middleware and route mounting |
-| `config/db.js` | the Mongoose connection |
-| `config/memoryDb.js` | the throwaway database for `dev:mem` |
-| `models/` | `User`, `Subscription`, `Invoice`, `Lead` schemas |
-| `controllers/` | what each route actually does |
-| `routes/` | URL → controller wiring |
-| `middleware/auth.js` | `protect` (signed in) and `adminOnly` |
-| `middleware/error.js` | turns any thrown error into clean JSON |
-| `seed/seed.js` | the demo account |
+| Root directory | `server` |
+| Build command | `npm ci` |
+| Start command | `npm start` |
+| Health check path | `/api/health` |
 
-### Client (`client/src/`)
+Use a plan that does not sleep: a sleeping server loses the first enquiry of the
+day. Environment variables:
 
-| File | What it holds |
+| Name | Value |
 | --- | --- |
-| `api/client.js` | **the only file that talks to the API** |
-| `context/AppContext.jsx` | theme, language, sign in/out, account state |
-| `pages/Home.jsx` | the marketing site |
-| `pages/Portal.jsx` | the customer dashboard |
-| `components/AuthModal.jsx` | sign in / sign up |
-| `components/LeadForm.jsx` | the enquiry form → `POST /api/leads` |
-| `data/pricing.js` | **the only file with rupee figures in it** |
-| `data/content.js` | every line of copy, in English / Bengali / Hindi |
-| `styles/index.css` | all the styling |
+| `NODE_ENV` | `production` |
+| `MONGO_URI` | The connection string from step 1, with a database name in it, such as `/ezentix` before the `?` |
+| `JWT_SECRET` | At least 32 random characters. Make them with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `CLIENT_ORIGIN` | `https://www.ezentix.com`, exactly: with https and www, and no slash at the end. Anything else blocks every form |
 
----
+The rest of `server/.env.example` is optional. Leave out `SHOW_LOGIN_CODES`.
+When it runs, `https://<the server>/api/health` answers `"ok": true`.
 
-## Making changes
+### 3. First team login
 
-**Change a price** → `client/src/data/pricing.js`. Nothing else
-hardcodes a number.
+Run this once on your own computer, pointed at the live database. The
+database must allow your internet address while you do it.
 
-**Change wording** → `client/src/data/content.js`. Edit all three
-languages (`en`, `bn`, `hi`) or the other two fall out of sync.
+    cd server
+    npm ci
+    MONGO_URI="the live connection string" ADMIN_NAME="Your name" ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="at least ten characters" npm run create-admin
 
-**Add an API endpoint** → three files, in this order:
+On Windows, use Git Bash. Then sign in at `/team`; everyone else is added there,
+under Team. Do not save the live connection string in a file in this folder.
 
-1. `server/src/models/Thing.js` — the shape of the data
-2. `server/src/controllers/thingController.js` — the logic
-3. `server/src/routes/thing.routes.js` — the URL, then mount it in `app.js`
+### 4. Website, on Vercel
 
-Then add one line to `client/src/api/client.js` and call it from a
-component.
+| Setting | Value |
+| --- | --- |
+| Root directory | `client` |
+| Environment variable `VITE_API_URL` | The server's address, such as `https://<the server>.onrender.com`, with nothing after the name |
 
-**Debug the API** → set a breakpoint in any `server/src` file, press
-`F5`, pick **Debug API (server)**.
+The build command and folder come from `client/vercel.json`. The address is
+written into the site while it is built, so after changing it, deploy again. The
+build stops with a message if it is missing. Previews on Vercel need it too, but
+their forms are refused by the server, because their address is not the one in
+`CLIENT_ORIGIN`.
 
----
+In Vercel under Domains, `www.ezentix.com` is the main address and `ezentix.com`
+sends visitors to it.
 
-## Deploying
+### 5. Check the live site
 
-```bash
-npm run build          # writes client/dist
-```
+1. Send the demo form with your own phone number, and see it arrive at `/team`.
+2. Open `/account`, `/bn`, `/hi` and an address that does not exist.
+3. Delete your test entry.
 
-Host `client/dist` as a static site (Vercel / Netlify — configs are
-already in `client/`) and set `VITE_API_URL` to your deployed API URL.
+### Before opening to the public
 
-Host `server/` on Render, Railway or a VPS with `npm start`, and set
-`MONGO_URI`, `JWT_SECRET` and `CLIENT_ORIGIN` as environment variables
-there. Never commit a real `.env`.
+- The privacy, terms and refund texts are drafts. Once approved, set
+  `LEGAL_DRAFT` to `false` in `client/src/seo/site.js`: the "Draft" note goes
+  and Google may list them.
+- Hotel Khoai's owner has to agree to their number being on the site
+  (`KHOAI` in `client/src/site/copy.js`).
+- Customers cannot sign in on the live site until WhatsApp is connected, because
+  their codes go out there.
+
+## Accounts and the team's side
+
+- `/account`: a customer signs in with their phone number and a code. They see
+  their numbers then and now, services, work, journey and bills, in English,
+  Bangla or Hindi (`client/src/account/strings.js`).
+- `/team`: leads, customers, WhatsApp and job seekers. Staff see only who they
+  look after, and never money numbers or bills.
+- Numbers we can follow are listed in `server/src/models/Measure.js`. A starting
+  number is locked once the customer has agreed with it.
+- `npm run build:crm-review` in `client/` makes a private preview of both, on
+  made-up people (`client/src/review/`). It lands in `client/dist-crm-review/`.

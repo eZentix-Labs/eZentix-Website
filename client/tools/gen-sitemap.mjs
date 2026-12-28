@@ -8,22 +8,22 @@
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
-import { ORIGIN, ROUTES, abs } from '../src/seo/site.js'
+import { alternates, ORIGIN, PUBLIC, abs } from '../src/seo/site.js'
 
 const PUBLIC_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 
-const urls = ROUTES.filter((r) => r.indexable)
+const urls = PUBLIC
   .map(
     (r) => `  <url>
     <loc>${abs(r.path)}</loc>
-    <changefreq>${r.changefreq}</changefreq>
+${alternates(r.path).map(([l, url]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url}" />\n`).join('')}    <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority.toFixed(1)}</priority>
   </url>`,
   )
   .join('\n')
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `
@@ -41,4 +41,4 @@ Sitemap: ${abs('/sitemap.xml')}
 writeFileSync(resolve(PUBLIC_DIR, 'sitemap.xml'), sitemap)
 writeFileSync(resolve(PUBLIC_DIR, 'robots.txt'), robots)
 
-console.log(`[seo] wrote sitemap.xml (${ROUTES.filter((r) => r.indexable).length} urls) and robots.txt`)
+console.log(`[seo] wrote sitemap.xml (${PUBLIC.length} urls) and robots.txt`)

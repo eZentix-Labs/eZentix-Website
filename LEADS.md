@@ -1,34 +1,31 @@
-# Website enquiries → WhatsApp + Google Calendar
+# Enquiries: saving them, WhatsApp alert, Google Calendar
 
-> **Status (16 Oct 2026): form on, WhatsApp via TextMeBot (Option B).** The
-> Google Calendar half is optional — the form works with WhatsApp alone. To
-> take the form down again, remove `<LeadForm />` from
-> `client/src/components/Contact.jsx` and add the `lead--solo` class to its
-> wrapper.
+Every form on the site calls `saveEnquiry` (client/src/api/enquiry.js), which
+posts to `POST /api/enquiries` on the Express server. The server
 
-Every time someone sends the "Tell us what you are running" form on
-www.ezentix.com, `client/api/leads.js` (a Vercel function) does two things
-at once:
+1. saves the enquiry and opens an account for that phone number, then
+2. sends a WhatsApp alert to **+91 84362 99320**, and
+3. adds a call-back to the **ezentixlabs@gmail.com** calendar.
 
-1. **WhatsApp** — a message to **+91 84362 99320** with their name, business,
-   phone, what they ticked, their message, and a `wa.me` link to reply.
-2. **Google Calendar** — a red **"Call back: Name (Business)"** event on
-   **ezentixlabs@gmail.com**, about an hour after the enquiry (or 10:00 next
-   morning if it came in after 7:30 pm). The description has a tap-to-call
-   link and a WhatsApp link.
+Steps 2 and 3 are optional. If they fail the enquiry is still saved, and the
+team sees it at `/team`.
 
-The visitor sees "Got it" if either one lands. If both fail, they see
-"That did not send. Call us on +91 84362 99320 instead." — so nobody is
-told they were heard when they were not.
+The keys below go in the **server's** environment (Render), not in Vercel. The
+old Vercel function `client/api/leads.js` is gone; its code lives in
+`server/src/services/`. The site needs `VITE_API_URL` set to the server's
+address when it is built, or nothing is saved.
 
-> **Until the steps below are done, the form tells every visitor it could
-> not send.** Before this change it failed too (the old `/api/leads` was
-> never deployed, so every enquiry returned a 404 and was lost).
+The server also needs these, and does not start on Render without them:
 
-Everything is configured with environment variables in **Vercel → your
-project → Settings → Environment Variables**. Add them for *Production*
-(and *Preview* if you want to test there), then **redeploy** — Vercel only
-reads new variables on a fresh deployment.
+| Name | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `MONGO_URI` | the address of the database |
+| `JWT_SECRET` | a random text of at least 32 characters; `server/.env.example` has a line that makes one |
+| `CLIENT_ORIGIN` | `https://www.ezentix.com` (with and without www both work then) |
+
+`https://<the server>/api/health` answers 200 when the server and its database
+both work, and 503 when the database is away. Use it as Render's health check.
 
 ---
 
@@ -54,7 +51,7 @@ no calendar of its own; you share yours with it.
    **ezentixlabs@gmail.com** → **Share with specific people or groups → Add
    people** → paste the `client_email` → permission **Make changes to events**
    → **Send**.
-7. In Vercel add:
+7. On Render add:
 
    | Name | Value |
    |---|---|
@@ -90,7 +87,7 @@ When a slot is open:
 2. From WhatsApp on that phone, send it:
    `I allow callmebot to send me messages`
 3. It replies with `API Activated for your phone number. Your APIKEY is …`.
-4. In Vercel add `CALLMEBOT_APIKEY` = that key.
+4. On Render add `CALLMEBOT_APIKEY` = that key.
 
 ### Option B — TextMeBot (paid, about $1/month)
 
@@ -106,22 +103,26 @@ and keep 8436299320 as the recipient.
 1. <https://textmebot.com> → get an API key (there is a free 2-day demo to try it).
 2. Follow the emailed links to add and link the sending WhatsApp number.
 3. Subscribe to the 1-recipient plan.
-4. In Vercel add `TEXTMEBOT_APIKEY` = that key.
+4. On Render add `TEXTMEBOT_APIKEY` = that key.
 
 ---
 
 ## 3. Test it
 
+An alert that gets no answer is given up after 8 seconds. The enquiry is saved
+either way.
+
 After redeploying, fill the form on www.ezentix.com with your own details.
 Within a minute you should have the WhatsApp message and a red event in the
 calendar.
 
-If something is missing: **Vercel → project → Logs**, filter by
-`/api/leads`. Each failure is logged as one line:
+If something is missing: **Render → service → Logs**, and look for
+`[alerts]`. Each failure is logged as one line:
 
 | Log line contains | Meaning |
 |---|---|
-| `neither WhatsApp nor Google Calendar is configured` | No variables set, or the project was not redeployed after adding them |
+| `none set up` | No variables set, or the project was not redeployed after adding them |
+| `The operation was aborted due to timeout` | Google or the alert service did not answer in time |
 | `Google token: 400 invalid_grant` | `GOOGLE_PRIVATE_KEY` or `GOOGLE_SERVICE_ACCOUNT_EMAIL` is wrong or from a deleted key |
 | `Google Calendar: 404 Not Found` | The calendar is not shared with the service account (step 1.6), or `GOOGLE_CALENDAR_ID` is misspelled |
 | `Google Calendar: 403` | Shared, but with "See all event details" instead of "Make changes to events" |
@@ -132,14 +133,9 @@ If something is missing: **Vercel → project → Logs**, filter by
 
 ## Notes
 
-- **Spam:** the form has a hidden "honeypot" field that people never see.
-  Bots fill it in, and those submissions are dropped silently.
-- **Privacy:** an enquiry passes through Google and through the WhatsApp
-  provider you picked. The form's promise ("We use your details only to get
-  back to you") still holds; nothing else receives it.
-- **Local development** is unchanged: `npm run dev` proxies `/api` to the
-  Express server, which stores leads in MongoDB and notifies nobody.
-- **Official route:** if this ever needs to be fully official, Meta's
-  WhatsApp Cloud API can replace `client/api/_lib/whatsapp.js` without
-  touching anything else. It needs Business verification, a dedicated number
-  and an approved message template.
+- **Spam:** one address can only send so many enquiries an hour (`limits.js`). The server also drops
+  anything with a hidden `website` field filled in, which only bots do.
+- **Privacy:** an enquiry is saved in our database, and passes through Google
+  and the WhatsApp alert service if those are set up.
+- **Official WhatsApp** arrives with the next parts of the CRM and will replace
+  `server/src/services/whatsappAlert.js`.

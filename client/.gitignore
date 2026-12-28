@@ -1,5 +1,7 @@
 node_modules
 dist
+dist-review
+dist-crm-review
 .DS_Store
 *.local
 .env

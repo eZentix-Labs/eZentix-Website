@@ -1,114 +1,34 @@
-# Charubala LLP — website
+# The eZentix website
 
-Marketing site, lead capture, and a customer portal for Charubala LLP.
-Built with React 18 + Vite.
-
-This is the **front-end half** of a MERN app — the Express + MongoDB API
-lives in `../server`. See the [root README](../README.md) to run both
-together. Sign-in and the enquiry form need the API running.
-
----
-
-## Run it
-
-```bash
-npm install
-npm run dev        # http://localhost:5173, proxies /api to :5000
-npm run build      # outputs to dist/
-npm run preview    # serve the built site locally
-```
-
-Set `VITE_API_URL` in `.env` only when the API is on a different host
-(production). In development the Vite proxy handles it.
-
-## Deploy
-
-Push to GitHub, then point any static host at the repo.
-
-- **Vercel / Netlify** — build command `npm run build`, publish directory `dist`
-- **GitHub Pages** — serve `dist/` (add a `base` to `vite.config.js` if not on the domain root)
-
-The site uses client-side routing, so the host must rewrite unknown paths
-to `index.html`. `netlify.toml` and `vercel.json` in this repo already do that.
-
-Point `charubalainc.com` at the host and set `pos.charubalainc.com` at the
-Charu POS app.
-
----
+React and Vite. How to run it, test it and put it live: [the main README](../README.md).
 
 ## Where to change things
 
 | What | File |
-|---|---|
-| **Prices, tier limits, feature lists** | `src/data/pricing.js` |
-| **All copy, in all three languages** | `src/data/content.js` |
-| Phone, WhatsApp, email, POS URL | `CONTACT` at the bottom of `src/data/content.js` |
-| Colours, spacing, typography | `src/styles/index.css` (tokens at the top) |
-| Section order on the homepage | `src/pages/Home.jsx` |
+| --- | --- |
+| Words on Home, Zen OS and ezRunner | `src/site/copy.js` |
+| Words on the other pages | the page itself, in `src/pages/` |
+| Zen OS prices, setup fee and what each plan has | `src/site/plans.js`. The same prices are also written into sentences: search `src/` for the old figure, also in `src/i18n/` and `src/seo/site.js` |
+| Bangla and Hindi | `src/i18n/bn.js`, `src/i18n/hi.js` |
+| Our phone, WhatsApp, email and Instagram | `src/data/content.js` |
+| Hotel Khoai's number, the YouTube link | the top of `src/site/copy.js` |
+| Privacy, terms, refunds | `src/pages/Legal.jsx`; draft or final: `LEGAL_DRAFT` in `src/seo/site.js` |
+| Titles and descriptions for Google | `src/seo/site.js` (English), `src/i18n/seo.js` (Bangla, Hindi) |
+| Colours, letters, spacing | `src/styles/site.css`; account and team pages: `src/styles/app.css` |
+| The 3D restaurant on Zen OS | `src/scene/restaurant.js` |
 
-`pricing.js` is the single source of truth. No rupee figure is hardcoded
-anywhere else — changing a price there changes it everywhere, including
-the portal.
+## Good to know
 
----
-
-## What is real and what is a demo
-
-**Real and ready:**
-- Every section of the marketing site
-- Three languages (English, Bengali, Hindi) with a live toggle
-- Light and dark theme, remembered between visits
-- Responsive down to small phones, keyboard focus states, reduced-motion respected
-- Lead form with validation
-
-**Demo only — needs a backend before launch:**
-
-1. **Lead submission** — `submitLead()` in `src/components/LeadForm.jsx`
-   currently logs to the console. Replace the function body with a POST to
-   your endpoint. Keep the payload shape.
-
-2. **Sign in / sign up** — `signIn()` in `src/context/AppContext.jsx` accepts
-   any email and password and loads a sample account. There is no real
-   authentication. Replace before anyone can see billing data.
-
-3. **Portal data** — the portal reads from `demoAccount` in
-   `src/context/AppContext.jsx`. Swap it for a fetch of the signed-in
-   customer's real subscription. The object keys are what the portal
-   expects; keep them.
-
-4. **Invoice downloads** — the download links in `src/pages/Portal.jsx`
-   are placeholders.
-
-5. **Checkout** — clicking a plan opens the sign-up modal
-   (`onChoosePlan` in `src/App.jsx`). Point it at your payment flow.
-
----
-
-## Structure
-
-```
-src/
-├── main.jsx                  entry
-├── App.jsx                   routes + auth modal state
-├── data/
-│   ├── pricing.js            tiers, features, add-ons
-│   └── content.js            all copy (en / bn / hi) + contact details
-├── context/
-│   └── AppContext.jsx        theme, language, demo auth, demo account
-├── components/
-│   ├── TopBar.jsx            logo, language toggle, theme toggle, sign in
-│   ├── Hero.jsx
-│   ├── Sections.jsx          who / what / how / why / founder
-│   ├── CharuPOS.jsx          live floor map, features, pricing
-│   ├── LeadForm.jsx
-│   ├── Contact.jsx           contact block + footer
-│   └── AuthModal.jsx
-├── pages/
-│   ├── Home.jsx
-│   └── Portal.jsx            customer account view
-└── styles/index.css
-```
-
----
-
-© 2026 Charubala LLP
+- **Languages.** Pages are written in English. `bn.js` and `hi.js` give each
+  English line its Bangla and Hindi. If you change an English line, change it
+  there too; `npm run check:words` lists what is missing. English is at
+  `/people`, Bangla at `/bn/people`, Hindi at `/hi/people`. The legal pages, My
+  account and the team pages have one address each.
+- **A new page** goes into `PAGES` in `src/App.jsx`, and into `ROUTES` and
+  `PAGE_SEO` in `src/seo/site.js`. The build then writes its HTML and adds it to
+  the sitemap.
+- **The build** writes every public page as finished HTML
+  (`tools/prerender.mjs`), so it can be read before any code has loaded.
+- **After changing a photo** in `public/work/`, run `npm run images`.
+- `npm run build:review` makes a private preview of the whole site in
+  `dist-review/`.

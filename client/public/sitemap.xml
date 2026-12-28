@@ -1,8 +1,300 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.ezentix.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/zen-os</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/zen-os" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/zen-os" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/zen-os" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/zen-os" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/zen-os</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/zen-os" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/zen-os" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/zen-os" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/zen-os" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/zen-os</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/zen-os" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/zen-os" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/zen-os" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/zen-os" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/ezrunner</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/ezrunner" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/ezrunner</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/ezrunner" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/ezrunner</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/ezrunner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/ezrunner" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/people</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/people" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/people" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/people" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/people" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/people</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/people" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/people" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/people" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/people" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/people</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/people" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/people" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/people" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/people" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/process</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/process" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/process" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/process" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/process</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/process" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/process" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/process" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/process</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/process" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/process" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/process" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/platform" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/platform" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/platform" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/platform" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/platform" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/platform" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/platform" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/platform" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/platform" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/prosper</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/prosper" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/prosper" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/prosper" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/prosper" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/prosper</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/prosper" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/prosper" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/prosper" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/prosper" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/prosper</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/prosper" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/prosper" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/prosper" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/prosper" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/our-work</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/our-work" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/our-work" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/our-work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/our-work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/our-work</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/our-work" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/our-work" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/our-work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/our-work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/our-work</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/our-work" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/our-work" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/our-work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/our-work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/book-a-demo</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/book-a-demo" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/book-a-demo</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/book-a-demo" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/book-a-demo</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/book-a-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/book-a-demo" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/work-with-us</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/work-with-us" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/work-with-us</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/work-with-us" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/work-with-us</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/work-with-us" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/about" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/about" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/bn/about</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/about" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/about" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.ezentix.com/hi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.ezentix.com/about" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://www.ezentix.com/bn/about" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.ezentix.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ezentix.com/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

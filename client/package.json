@@ -1,26 +1,34 @@
 {
-  "name": "charubala-client",
+  "name": "ezentix-client",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Charubala LLP \u00e2\u20ac\u201d agency site, lead capture, and customer portal",
+  "description": "ezentix.com: the website, customer accounts and team pages",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:review": "vite build --mode review --base ./ --outDir dist-review",
     "preview": "vite preview",
     "prebuild": "node tools/gen-sitemap.mjs",
     "postbuild": "node tools/prerender.mjs",
     "seo": "node tools/gen-sitemap.mjs",
     "images": "node tools/prepare-images.mjs",
-    "check:seo": "node tools/check-seo.mjs"
+    "check:seo": "node tools/check-seo.mjs",
+    "build:crm-review": "vite build --mode crm-review --base ./ --outDir dist-crm-review",
+    "check:words": "node tools/check-words.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2"
+    "react-router-dom": "^6.26.2",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+    "axe-core": "^4.14.1",
     "sharp": "^0.35.5",
     "vite": "^5.4.8"
   }

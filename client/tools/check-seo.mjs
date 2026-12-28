@@ -4,8 +4,9 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import sharp from 'sharp'
-import { PAGE_SEO, HOME_H1, abs } from '../src/seo/site.js'
-import { content, CONTACT, SOCIAL } from '../src/data/content.js'
+import { PAGE_SEO, HOME_H1, PUBLIC, ROUTES, UNLISTED, abs, pageSeo, alternates, ogImage } from '../src/seo/site.js'
+import { CONTACT, SOCIAL } from '../src/data/content.js'
+import { home as copy, zen as zenCopy } from '../src/site/copy.js'
 import { imageVariants } from '../src/data/image-variants.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -13,12 +14,15 @@ const read = (file) => readFileSync(resolve(root, file), 'utf8')
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;')
 const home = read('dist/index.html')
 const account = read('dist/account.html')
-for (const [path, html] of [['/', home], ['/account', account]]) {
+const zen = read('dist/zen-os.html')
+const rest = ROUTES.filter((r) => r.indexable && !['/', '/zen-os'].includes(r.path)).map((r) => [r.path, read(`dist${r.path}.html`)])
+for (const [path, html] of rest) assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path)
+for (const [path, html] of [['/', home], ['/zen-os', zen], ['/account', account], ...rest]) {
   const head = html.split('</head>')[0]
   const page = PAGE_SEO[path]
   assert.equal((head.match(/<title>/g) || []).length, 1)
   assert(head.includes(`<title>${escape(page.title)}</title>`))
-  assert(page.description.length >= 140 && page.description.length <= 160)
+  assert(page.description.length >= 140 && page.description.length <= 160, `${path} description is ${page.description.length}`)
   assert(head.includes(`<meta name="description" content="${escape(page.description)}"`))
   assert(head.includes(`<link rel="canonical" href="${abs(path)}"`))
   for (const prefix of ['og', 'twitter']) {
@@ -27,24 +31,25 @@ for (const [path, html] of [['/', home], ['/account', account]]) {
     assert(head.includes(`<meta ${attr}="${prefix}:description" content="${escape(page.description)}"`))
   }
   assert(!/%(?:ORIGIN|SAME_AS)%/.test(html))
-  assert(html.includes('lang="en"') && head.includes('name="viewport"'))
+  assert(html.includes('<html lang="en-IN"') && head.includes('name="viewport"'))
 }
 assert.equal((home.match(/<h1[ >]/g) || []).length, 1)
 assert(home.includes(`<h1>${HOME_H1}</h1>`))
-assert(home.includes('class="hero__tagline"'))
-for (const item of content.en.work.items) {
-  assert(home.includes(escape(item.problem)), 'Case-study problem must be prerendered')
-  assert(home.includes(escape(item.solution)), 'Case-study solution must be prerendered')
-}
+assert.equal((zen.match(/<h1[ >]/g) || []).length, 1)
+for (const p of copy.pillars) assert(home.includes(escape(p.body)), 'Pillar copy must be prerendered')
+for (const p of zenCopy.steps) assert(zen.includes(escape(p.body)), 'Zen OS copy must be prerendered')
 const graph = JSON.parse(home.match(/<script[^>]*type="application\/ld\+json"[^>]*>([^]*?)<\/script>/)[1])['@graph']
 const business = graph.find((n) => Array.isArray(n['@type']) && n['@type'].includes('LocalBusiness'))
 assert(business['@type'].includes('Organization'))
 assert.equal(business.address.addressLocality, 'Budbud')
 assert.equal(business.telephone, CONTACT.phone)
 assert.deepEqual(business.sameAs, SOCIAL.map((s) => s.href))
-assert.equal(graph.filter((n) => n['@type'] === 'Service').length, 5)
-for (const node of graph.filter((n) => n['@type'] === 'Service')) {
-  assert(home.includes(`id="${new URL(node.url).hash.slice(1)}"`))
+assert.equal(graph.filter((n) => n['@type'] === 'Service').length, 4)
+for (const path of UNLISTED) {
+  const html = read(`dist${path}.html`)
+  assert(html.includes('name="robots" content="noindex"') && !html.includes('application/ld+json') && !html.includes('hreflang='), `${path} must stay out of search`)
+  assert(/<h1[ >]/.test(html), `${path} must still be readable`)
+  assert(!read('public/sitemap.xml').includes(`${path}<`), `${path} is in the sitemap`)
 }
 assert(!account.includes('application/ld+json'), 'Private route must not ship homepage schema')
 assert(account.includes('name="robots" content="noindex"'))
@@ -70,4 +75,18 @@ for (const variant of Object.values(imageVariants)) {
   }
 }
 for (const [, href] of home.matchAll(/href="#([^"]+)"/g)) assert(home.includes(`id="${href}"`))
-console.log('PASS: both route heads, prerendered H1/case studies, schemas, crawl rules, stable sitemap, icon, responsive assets and internal anchors.')
+for (const { path, page, lang } of PUBLIC) {
+  const html = read(path === '/' ? 'dist/index.html' : page === '/' ? `dist${path}/index.html` : `dist${path}.html`)
+  assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path)
+  assert.equal((html.match(/rel="alternate" hreflang/g) || []).length, alternates(path).length, path)
+  assert(html.includes(`<html lang="${lang}-IN"`) && html.includes(`rel="canonical" href="${abs(path)}"`), path)
+  assert(html.includes(`content="${ogImage(path)}"`) && existsSync(resolve(root, `dist${new URL(ogImage(path)).pathname}`)), `${path} share picture`)
+  const told = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([^]*?)<\/script>/)[1])['@graph']
+  const webpage = told.find((n) => n['@type'] === 'WebPage')
+  assert(webpage.url === abs(path) && webpage.name === pageSeo(path).title && webpage.inLanguage === `${lang}-IN`, `${path} has another page's entry`)
+  for (const n of told.filter((x) => ['Service', 'SoftwareApplication'].includes(x['@type']))) assert(PUBLIC.some((r) => abs(r.path) === n.url), `${n.url} is not a page`)
+  if (lang !== 'en') assert(/[\u0900-\u09ff]/.test(html.match(/<title>(.*?)<\/title>/)[1]) && /<h1[^>]*>[^<]*[\u0900-\u09ff]/.test(html), `${path} is not translated`)
+}
+const lost = read('dist/404.html')
+assert(lost.includes('name="robots" content="noindex"') && lost.includes('data-fresh'))
+console.log('PASS: route heads, prerendered copy, schemas, crawl rules, stable sitemap, icon, responsive assets and internal anchors.')

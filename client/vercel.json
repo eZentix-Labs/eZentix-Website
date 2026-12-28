@@ -36,6 +36,15 @@
       ]
     },
     {
+      "source": "/team/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -72,7 +81,7 @@
       ]
     },
     {
-      "source": "/(founder.webp|og-image.jpg|tune.mp3)",
+      "source": "/(restaurant.webp|og-.*\\.jpg)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -97,6 +106,12 @@
           "value": "public, max-age=86400"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/team/:path*",
+      "destination": "/team"
     }
   ]
 }

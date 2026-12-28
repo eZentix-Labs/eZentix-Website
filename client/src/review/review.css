@@ -1,0 +1,8 @@
+.pv { background: var(--night); color: var(--clay); padding: 12px 20px 10px; text-align: center; font-size: 1rem; }
+.pv p { margin-inline: auto; }
+.pv__pick { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+.pv__pick button { min-height: 46px; padding: 0 clamp(10px, 3vw, 20px); border: 0; border-radius: 12px; background: transparent; color: var(--lift); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.pv__pick button[aria-pressed='true'] { background: var(--lift); color: var(--ink); }
+.pv__pick button:focus-visible { outline-color: var(--tint); }
+.pv__ask { max-width: 720px; display: grid; gap: 24px; }
+.pv__hint { max-width: 440px; margin: -40px auto 48px; padding-inline: 20px; color: var(--ink-2); }

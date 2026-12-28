@@ -11,15 +11,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server'
 
 export default async function startMemoryMongo() {
   const mongod = await MongoMemoryServer.create()
-  process.env.MONGO_URI = mongod.getUri('charubala')
+  process.env.MONGO_URI = mongod.getUri('ezentix')
   console.log('[db] in-memory MongoDB — data is wiped when you stop the server')
-
-  const stop = async () => {
-    await mongod.stop()
-    process.exit(0)
-  }
-  process.on('SIGINT', stop)
-  process.on('SIGTERM', stop)
-
   return mongod
 }

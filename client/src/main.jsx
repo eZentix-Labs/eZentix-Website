@@ -1,29 +1,33 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import { AppProvider, matchesPrerender } from './context/AppContext'
+import { BrowserRouter, MemoryRouter } from 'react-router-dom'
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css'
+import '@fontsource-variable/anek-bangla/wght.css'
+import '@fontsource-variable/anek-devanagari/wght.css'
 import App from './App'
-import './styles/index.css'
+import { hasLangs, keptLang, loadWords, readPath } from './i18n'
+import { REVIEW } from './site/nav'
+import './styles/site.css'
 
 const root = document.getElementById('root')
+const Router = REVIEW ? MemoryRouter : BrowserRouter
 const app = (
   <React.StrictMode>
-    <BrowserRouter>
-      <AppProvider>
-        <App />
-      </AppProvider>
-    </BrowserRouter>
+    <Router>
+      <App />
+    </Router>
   </React.StrictMode>
 )
 
-/* The production index.html ships the home page already rendered
-   (tools/prerender.mjs). Hydrating keeps that markup instead of repainting
-   it, which is what makes the prerender count for LCP. A visitor who saved
-   another language or theme, any other route (/account is rewritten to the
-   same file) and the dev server (empty #root) get a fresh client render
-   instead, since their first render would not match the markup. */
-if (root.hasChildNodes() && window.location.pathname === '/' && matchesPrerender()) {
-  ReactDOM.hydrateRoot(root, app)
-} else {
-  ReactDOM.createRoot(root).render(app)
+/* The public pages ship already rendered (tools/prerender.mjs), so they are
+   hydrated, once their language is here. The account page, the dev server and
+   404.html, which answers for any address, are drawn from scratch. */
+const show = () => {
+  if (root.hasChildNodes() && !root.dataset.fresh) ReactDOM.hydrateRoot(root, app)
+  else ReactDOM.createRoot(root).render(app)
 }
+const at = readPath(window.location.pathname)
+const lang = hasLangs(at.path) ? at.lang : keptLang()
+if (REVIEW) import('./review/pretend').then(show)
+else if (lang === 'en') show()
+else loadWords(lang).catch(() => {}).then(show)

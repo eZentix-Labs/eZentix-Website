@@ -1,6 +1,7 @@
 node_modules/
 dist/
+dist-review/
+dist-crm-review/
 .env
 *.log
 .DS_Store
-sohoj-website-codebase_1.zip
